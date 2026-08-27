@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>E-Commerce Recommendation System</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="container">
+
+            <h1>E-Commerce Recommendation System</h1>
+
+            <p>
+                Logic and Proofs – Unit I
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="container">
+
+
+        <!-- ================= INTRODUCTION ================= -->
+
+        <section class="card introduction">
+
+            <h2>About the System</h2>
+
+            <p>
+                This system recommends a product based on two conditions:
+            </p>
+
+            <div class="conditions">
+
+                <div class="condition">
+                    <span class="symbol">P</span>
+
+                    <div>
+                        <strong>Customer Viewed Product</strong>
+
+                        <p>
+                            The customer has viewed the product.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="condition">
+                    <span class="symbol">Q</span>
+
+                    <div>
+                        <strong>Purchased Related Product</strong>
+
+                        <p>
+                            The customer has purchased a related product.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="rule-box">
+
+                <h3>Recommendation Rule</h3>
+
+                <div class="formula">
+                    Recommendation = P ∧ Q
+                </div>
+
+                <p>
+                    The symbol <strong>∧</strong> represents the logical
+                    AND operator.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= INTERACTIVE SECTION ================= -->
+
+        <section class="card">
+
+            <h2>Interactive Recommendation Checker</h2>
+
+            <p class="section-description">
+                Enter the customer's information and check whether
+                the system recommends the product.
+            </p>
+
+
+            <!-- PRODUCT -->
+
+            <div class="form-group">
+
+                <label for="product">
+                    Select Product
+                </label>
+
+                <select id="product">
+
+                    <option value="Laptop">
+                        Laptop
+                    </option>
+
+                    <option value="Smartphone">
+                        Smartphone
+                    </option>
+
+                    <option value="Headphones">
+                        Headphones
+                    </option>
+
+                    <option value="Keyboard">
+                        Keyboard
+                    </option>
+
+                    <option value="Mouse">
+                        Mouse
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- VIEWED -->
+
+            <div class="form-group">
+
+                <label>
+                    P – Customer Viewed Product?
+                </label>
+
+                <div class="radio-group">
+
+                    <label class="radio-option">
+
+                        <input
+                            type="radio"
+                            name="viewed"
+                            value="true"
+                            checked
+                        >
+
+                        <span>Yes</span>
+
+                    </label>
+
+
+                    <label class="radio-option">
+
+                        <input
+                            type="radio"
+                            name="viewed"
+                            value="false"
+                        >
+
+                        <span>No</span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- PURCHASED -->
+
+            <div class="form-group">
+
+                <label>
+                    Q – Customer Purchased Related Product?
+                </label>
+
+                <div class="radio-group">
+
+                    <label class="radio-option">
+
+                        <input
+                            type="radio"
+                            name="purchased"
+                            value="true"
+                            checked
+                        >
+
+                        <span>Yes</span>
+
+                    </label>
+
+
+                    <label class="radio-option">
+
+                        <input
+                            type="radio"
+                            name="purchased"
+                            value="false"
+                        >
+
+                        <span>No</span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHECK BUTTON -->
+
+            <button
+                class="check-button"
+                onclick="checkRecommendation()"
+            >
+
+                Check Recommendation
+
+            </button>
+
+
+            <!-- RESULT -->
+
+            <div
+                id="result"
+                class="result hidden"
+            >
+
+                <div id="resultIcon" class="result-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <h3 id="resultTitle">
+                        Product Recommended
+                    </h3>
+
+                    <p id="resultMessage">
+                        The logical condition is satisfied.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGIC CALCULATION -->
+
+            <div
+                id="calculation"
+                class="calculation hidden"
+            >
+
+                <h3>Logical Evaluation</h3>
+
+                <p id="calculationText"></p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= LOGIC EXPLANATION ================= -->
+
+        <section class="card">
+
+            <h2>Logical Representation</h2>
+
+            <div class="logic-content">
+
+                <div class="logic-item">
+
+                    <span class="logic-letter">P</span>
+
+                    <div>
+                        <strong>
+                            Customer Viewed Product
+                        </strong>
+
+                        <p>
+                            P is TRUE when the customer has viewed
+                            the product.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="logic-item">
+
+                    <span class="logic-letter">Q</span>
+
+                    <div>
+                        <strong>
+                            Customer Purchased Related Product
+                        </strong>
+
+                        <p>
+                            Q is TRUE when the customer has purchased
+                            a related product.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="formula-card">
+
+                <h3>Original Expression</h3>
+
+                <div class="large-formula">
+                    R = P ∧ Q
+                </div>
+
+                <p>
+                    The recommendation R is true only when both P
+                    and Q are true.
+                </p>
+
+            </div>
+
+
+            <div class="formula-card">
+
+                <h3>Equivalent Logical Expression</h3>
+
+                <div class="large-formula">
+                    R = ¬(¬P ∨ ¬Q)
+                </div>
+
+                <p>
+                    According to De Morgan's Law:
+                </p>
+
+                <div class="law">
+                    P ∧ Q ≡ ¬(¬P ∨ ¬Q)
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SIGNIFICANCE ================= -->
+
+        <section class="card">
+
+            <h2>Significance of the Rule</h2>
+
+            <div class="significance">
+
+                <div class="significance-item">
+
+                    <span>1</span>
+
+                    <p>
+                        The system recommends a product only when
+                        the customer has viewed the product.
+                    </p>
+
+                </div>
+
+
+                <div class="significance-item">
+
+                    <span>2</span>
+
+                    <p>
+                        The customer must also have purchased a
+                        related product.
+                    </p>
+
+                </div>
+
+
+                <div class="significance-item">
+
+                    <span>3</span>
+
+                    <p>
+                        Both conditions must be TRUE because the
+                        rule uses the AND operator.
+                    </p>
+
+                </div>
+
+
+                <div class="significance-item">
+
+                    <span>4</span>
+
+                    <p>
+                        If either condition is FALSE, the system
+                        does not recommend the product.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= TRUTH TABLE ================= -->
+
+        <section class="card">
+
+            <h2>Truth Table</h2>
+
+            <p class="section-description">
+                The table shows all possible combinations of P and Q.
+            </p>
+
+
+            <div class="table-container">
+
+                <table id="truthTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>P</th>
+
+                            <th>Q</th>
+
+                            <th>P ∧ Q</th>
+
+                            <th>Recommendation</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr data-p="true" data-q="true">
+
+                            <td>True</td>
+
+                            <td>True</td>
+
+                            <td>True</td>
+
+                            <td class="recommend">
+                                ✓ Recommend
+                            </td>
+
+                        </tr>
+
+
+                        <tr data-p="true" data-q="false">
+
+                            <td>True</td>
+
+                            <td>False</td>
+
+                            <td>False</td>
+
+                            <td class="not-recommend">
+                                ✗ Don't Recommend
+                            </td>
+
+                        </tr>
+
+
+                        <tr data-p="false" data-q="true">
+
+                            <td>False</td>
+
+                            <td>True</td>
+
+                            <td>False</td>
+
+                            <td class="not-recommend">
+                                ✗ Don't Recommend
+                            </td>
+
+                        </tr>
+
+
+                        <tr data-p="false" data-q="false">
+
+                            <td>False</td>
+
+                            <td>False</td>
+
+                            <td>False</td>
+
+                            <td class="not-recommend">
+                                ✗ Don't Recommend
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= CONCLUSION ================= -->
+
+        <section class="card conclusion">
+
+            <h2>Conclusion</h2>
+
+            <p>
+                The E-Commerce Recommendation System demonstrates
+                how logical operators can be used in a real-world
+                application.
+            </p>
+
+            <p>
+                A product is recommended only when both conditions
+                are satisfied:
+            </p>
+
+            <div class="conclusion-formula">
+
+                P ∧ Q = TRUE
+
+            </div>
+
+            <p>
+                Therefore, the AND operator ensures that both
+                customer actions are required before making
+                a recommendation.
+            </p>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            E-Commerce Recommendation System
+            | Unit I – Logic and Proofs
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript File -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
